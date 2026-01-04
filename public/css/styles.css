@@ -1,0 +1,33 @@
+/* AUTHENTICATION (conditionaly render content based on usr auth state) */
+body.auth .when-guest {
+    display: none !important;
+}
+
+body:not(.auth) .when-auth {
+    display: none !important;
+}
+
+body:not(.auth-professor) .when-professor {
+    display: none !important;
+}
+
+body:not(.auth-student) .when-student {
+    display: none !important;
+}
+
+/* HOME */
+.background-image {
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+        url("../image/docklands.jpg");
+
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position: center;
+    background-size: cover;
+}
+
+/* FORMS */
+.form-width {
+    max-width: 540px;
+}
