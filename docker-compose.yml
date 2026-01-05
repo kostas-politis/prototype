@@ -1,0 +1,21 @@
+services:
+  php-xdebug:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    network_mode: host
+    volumes:
+      - ./prototype/:/var/www/html/prototype
+
+  mysql:
+    image: mysql:8.0
+    network_mode: host
+    environment:
+      MYSQL_DATABASE: prototype
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./config/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+volumes:
+  db_data:

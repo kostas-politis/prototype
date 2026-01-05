@@ -1,0 +1,10 @@
+FROM php:8.3-apache
+
+WORKDIR /var/www/html
+
+RUN pecl install xdebug && docker-php-ext-enable xdebug
+RUN docker-php-ext-install pdo pdo_mysql
+RUN a2enmod rewrite
+
+COPY ./config/apache.conf /etc/apache2/sites-available/000-default.conf
+COPY ./config/xdebug.ini /usr/local/etc/php/conf.d/xdebug.ini

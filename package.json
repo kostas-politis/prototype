@@ -1,0 +1,9 @@
+{
+  "devDependencies": {
+    "@prettier/plugin-php": "^0.24.0",
+    "@types/bootstrap": "^5.2.10",
+    "@types/jquery": "^3.5.33",
+    "prettier": "^3.7.4",
+    "prettier-plugin-embed": "^0.5.1"
+  }
+}

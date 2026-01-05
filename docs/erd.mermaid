@@ -1,0 +1,33 @@
+erDiagram
+    users {
+        int id PK
+        varchar username
+        varchar email
+        varchar pwhash
+        varchar role
+    }
+    
+    courses {
+        int id PK
+        varchar title
+    }
+    
+    assignments {
+        int id PK
+        int course_id FK
+        varchar title
+        datetime due_date
+    }
+    
+    submissions {
+        int id PK
+        int assignment_id FK
+        int student_id FK
+        varchar file_path
+        decimal grade
+    }
+
+    users ||--o{ courses : creates
+    users ||--o{ submissions : submits
+    courses ||--o{ assignments : contains
+    assignments ||--o{ submissions : receives

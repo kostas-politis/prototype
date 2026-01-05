@@ -1,0 +1,6 @@
+{
+  "tabWidth": 2,
+  "braceStyle": "1tbs",
+  "phpVersion": "8.0",
+  "plugins": ["@prettier/plugin-php", "prettier-plugin-embed"]
+}
