@@ -1,0 +1,356 @@
+{
+	"info": {
+		"_postman_id": "29b48e8c-db06-4e0e-85a9-64836d13381b",
+		"name": "New Collection",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "36573434",
+		"_collection_link": "https://speeding-rocket-562060.postman.co/workspace/My-Workspace~a20ef62e-9648-43da-87b7-419a93aa281a/collection/36573434-29b48e8c-db06-4e0e-85a9-64836d13381b?action=share&source=collection_link&creator=36573434"
+	},
+	"item": [
+		{
+			"name": "courses",
+			"item": [
+				{
+					"name": "create",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Test Course\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost/prototype/api/courses",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"prototype",
+								"api",
+								"courses"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getAllWithAssignments",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost/prototype/api/courses?include=assignments",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"prototype",
+								"api",
+								"courses"
+							],
+							"query": [
+								{
+									"key": "include",
+									"value": "assignments"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "assignments",
+			"item": [
+				{
+					"name": "create",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"courseId\": 1,\n    \"title\": \"First Assignment\",\n    \"dueDate\": \"2025-01-09T10:30:00Z\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost/prototype/api/courses/1/assignments",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"prototype",
+								"api",
+								"courses",
+								"1",
+								"assignments"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "auth",
+			"item": [
+				{
+					"name": "loginprofessor",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\":\"professor1@uel.com\",\n    \"password\": \"Asd123!.\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost/prototype/api/auth/login",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"prototype",
+								"api",
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "registeruser",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"student1\",\n    \"email\": \"student1@uel.com\",\n    \"password\": \"Asd123!.\",\n    \"role\": \"student\",\n    \"registrationCode\": \"STUD2025\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost/prototype/api/register.php",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"prototype",
+								"api",
+								"register.php"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "registerprofessor",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"professor1\",\n    \"email\": \"professor1@uel.com\",\n    \"password\": \"Asd123!.\",\n    \"role\": \"professor\",\n    \"registrationCode\": \"PROF2025\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost/prototype/api/register.php",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"prototype",
+								"api",
+								"register.php"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "loginstudent",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\":\"student1@uel.com\",\n    \"password\": \"Asd123!.\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost/prototype/api/auth/login",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"prototype",
+								"api",
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "submissions",
+			"item": [
+				{
+					"name": "getByAssignmentId",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost/prototype/api/assignments/3/submissions",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"prototype",
+								"api",
+								"assignments",
+								"3",
+								"submissions"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "create",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost/prototype/api/assignments/6/submissions",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"prototype",
+								"api",
+								"assignments",
+								"6",
+								"submissions"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "updateGrade",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"grade\": 40\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost/prototype/api/submissions/7/grade",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"prototype",
+								"api",
+								"submissions",
+								"7",
+								"grade"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "uploadFile",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "submissionId",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "file",
+									"type": "file",
+									"src": "/home/kostas/Desktop/test.zip"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost/prototype/api/submissions/7/upload",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"prototype",
+								"api",
+								"submissions",
+								"7",
+								"upload"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
