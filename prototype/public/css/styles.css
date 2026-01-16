@@ -1,33 +1,91 @@
-/* AUTHENTICATION (conditionaly render content based on usr auth state) */
-body.auth .when-guest {
-    display: none !important;
+/* AUTHENTICATION (conditionally render content based on user auth state) */
+#root.auth .when-guest {
+  display: none !important;
 }
 
-body:not(.auth) .when-auth {
-    display: none !important;
+#root:not(.auth) .when-auth {
+  display: none !important;
 }
 
-body:not(.auth-professor) .when-professor {
-    display: none !important;
+#root:not(.auth-professor) .when-professor {
+  display: none !important;
 }
 
-body:not(.auth-student) .when-student {
-    display: none !important;
+#root:not(.auth-student) .when-student {
+  display: none !important;
 }
 
 /* HOME */
 .background-image {
-    background:
-        linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
-        url("../image/docklands.jpg");
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+    url("../image/docklands.jpg");
 
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    background-position: center;
-    background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-position: center;
+  background-size: cover;
 }
 
 /* FORMS */
 .form-width {
-    max-width: 540px;
+  max-width: 540px;
+}
+
+/* SUBMISSIONS GRID */
+.submissions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+
+  li {
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-column: 1 / -1;
+    align-items: center;
+
+    > :nth-child(2n) {
+      margin-left: auto;
+    }
+
+    > :nth-child(3) {
+      margin-right: auto;
+    }
+  }
+}
+
+@media (min-width: 576px) {
+  .submissions-grid {
+    grid-template-columns: repeat(3, 1fr);
+
+    li {
+      > :nth-child(2n) {
+        margin: auto;
+      }
+
+      > :nth-child(3) {
+        margin-left: auto;
+        margin-right: unset;
+      }
+
+      > :nth-child(4) {
+        grid-column-start: 2;
+      }
+    }
+  }
+}
+
+@media (min-width: 992px) {
+  .submissions-grid {
+    grid-template-columns: repeat(3, 1fr) min-content;
+
+    li {
+      > :nth-child(3) {
+        margin-left: unset;
+      }
+
+      > :nth-child(4) {
+        grid-column-start: unset;
+      }
+    }
+  }
 }

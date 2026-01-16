@@ -1,46 +1,33 @@
 <!doctype html>
 <html lang="en" data-bs-theme="auto">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Login</title>
-    <!-- Include CSS -->
-    <link rel="stylesheet" href="public/css/bootstrap.min.css" />
+    <!-- Include Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+      defer
+    ></script>
+    <!-- Include jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
+    <!-- Include own code -->
     <link rel="stylesheet" href="public/css/styles.css" />
-    <!-- Include JavaScript -->
-    <script src="public/js/bootstrap.bundle.min.js"></script>
-    <script src="public/js/jquery.min.js"></script>
-    <script src="public/js/login.js" defer></script>
-</head>
+    <script src="public/js/pages/login.js" type="module" defer></script>
+  </head>
 
-<body class="d-flex align-items-center vh-100" data-bs-theme="dark">
-    <main class="w-100 m-auto form-width">
-        <form id="login-form" class="needs-validation" novalidate>
-
-            <h3 class="font mb-3 fw-normal text-center">Fill the form to login</h3>
-
-            <div class="mb-3">
-                <label for="email" class="form-label">Email address</label>
-                <input type="email" class="form-control" id="email" name="email" required>
-                <div class="invalid-feedback">Email must be in valid email format.</div>
-            </div>
-
-            <div class="mb-3">
-                <label for="password" class="form-label">Password</label>
-                <input type="password" class="form-control" id="password" name="password" minlength="8" required>
-                <div class="invalid-feedback">Password must be at least 8 characters long.</div>
-            </div>
-
-            <div class="alert alert-danger d-none" role="alert"></div>
-            <button type="submit" class="btn btn-primary d-block mx-auto px-5">Login</button>
-        </form>
-        <p class="text-center mt-2">Don't have an account? <a href="/prototype/register.html">Register here</a>.</p>
-    </main>
-</body>
-
+  <body data-bs-theme="dark">
+    <div id="root"></div>
+  </body>
 </html>
-
 
 <!-- CODE SNIPPET SOURCES  -->
 <!-- https://getbootstrap.com/docs/5.3/forms/overview/ -->
